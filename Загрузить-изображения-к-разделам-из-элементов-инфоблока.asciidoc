@@ -1,0 +1,43 @@
+[source,php]
+----
+//Для доступа к возможностям ядра D7 в настройках инфоблока нужно задать значение «catalog» в «Символьный код API».
+use Bitrix\Main\Loader;
+
+Loader::includeModule('iblock');
+
+$IBLOCK_ID = 18;
+
+$arElementsFilter = [
+    'IBLOCK_ID'           => $IBLOCK_ID,
+    '!PREVIEW_PICTURE'    => false,
+];
+$arElementsSelect = [
+    'IBLOCK_SECTION_ID',
+    'PREVIEW_PICTURE',
+];
+$dbElements = \Bitrix\Iblock\Elements\ElementCatalogTable::getList([
+    'filter' => $arElementsFilter,
+    'select' => $arElementsSelect,
+]);
+
+//Собираем PREVIEW_PICTURE элементов, группируя по разделам. Актуально при небольшой выборке данных из таблицы элементов.
+$arSectionsPictures = [];
+while ($element = $dbElements->fetch())
+{
+    $arSectionsPictures[$element['IBLOCK_SECTION_ID']] = $element['PREVIEW_PICTURE'];
+}
+
+//Для обновления разделов/элементов необходимо использовать старое ядро, т.к. метод update заблокирован.
+$bs = new CIBlockSection;
+foreach ($arSectionsPictures as $sectionId => $pictureId)
+{
+    $arPicture = CFile::GetFileArray($pictureId);
+    $result = $bs->Update($sectionId, [
+        'PICTURE' => CFile::MakeFileArray($arPicture['SRC']),
+    ]);
+    if (!$result)
+    {
+        echo $bs->LAST_ERROR.'<br />';
+    }
+}
+----
