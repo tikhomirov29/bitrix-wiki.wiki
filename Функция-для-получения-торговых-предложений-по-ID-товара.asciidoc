@@ -1,0 +1,24 @@
+Для работы функции необходимо подключение модулей *iblock* и *catalog*.
+
+[source,php]
+----
+/*
+ * @param int $productIblockID
+ * @param int $productID
+ * @return array
+*/
+function getProductSKU(int $productIblockID, int $productID): array
+{
+    $arOffers = [];
+    $arInfo = CCatalogSKU::GetInfoByProductIBlock($productIblockID);
+    if (is_array($arInfo))
+    {
+        $rsOffers = CIBlockElement::GetList([],['IBLOCK_ID' => $arInfo['IBLOCK_ID'], 'PROPERTY_' . $arInfo['SKU_PROPERTY_ID'] => $productID]);
+        while ($arOffer = $rsOffers->GetNext())
+        {
+            $arOffers[] = $arOffer['ID'];
+        }
+    }
+    return $arOffers;
+}
+----
