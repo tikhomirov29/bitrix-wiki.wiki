@@ -1,0 +1,12 @@
+[source,php]
+----
+$rsMess = CEventMessage::GetList($by='site_id', $order='desc');
+while($arMess = $rsMess->GetNext()) {
+    $em = new CEventMessage;
+    $arFields = ['LID' => 's1'];
+    if($arMess['ID'] > 0)
+    {
+        $em->Update($arMess['ID'], $arFields);
+    }
+}
+----
