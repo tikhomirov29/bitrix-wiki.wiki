@@ -4,7 +4,7 @@
 CModule::IncludeModule('iblock');//подключаем модуль инфоблока по-старому
 $IBLOCK_ID = 16;//инфоблок с товарами
 
-$arFields = ['SMART_FILTER' => 'N', 'IBLOCK_ID' => $IBLOCK_ID];//включаем индексацию свойства для фильтра
+$arFields = ['SMART_FILTER' => 'Y', 'IBLOCK_ID' => $IBLOCK_ID];//включаем индексацию свойства для фильтра
 $ibp = new CIBlockProperty();
 
 $rsProperty = CIBlockProperty::GetList([],['IBLOCK_ID' => $IBLOCK_ID]);//делаем гетлист всех свойств инфоблока с фильтром
