@@ -5,10 +5,10 @@ CModule::IncludeModule('iblock');//подключаем модуль инфоб�
 $IBLOCK_ID = 16;//инфоблок с товарами
 
 $arFields = ['SMART_FILTER' => 'Y', 'IBLOCK_ID' => $IBLOCK_ID];//включаем индексацию свойства для фильтра
-$ibp = new CIBlockProperty();
+$ibp = new CIBlockProperty();//создаем экземпляр класса CIBlockProperty
 
 $rsProperty = CIBlockProperty::GetList([],['IBLOCK_ID' => $IBLOCK_ID]);//делаем гетлист всех свойств инфоблока с фильтром
-while( $element = $rsProperty->Fetch() ) {//перебираем все свойства
+while( $element = $rsProperty->Fetch() ) {//начало перебора всех свойства
     $ibp->Update($element['ID'], $arFields);//обновляем свойство по ID
-}
+}//конец перебора всех свойств
 ----
