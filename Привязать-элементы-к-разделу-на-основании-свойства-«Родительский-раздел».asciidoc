@@ -1,3 +1,5 @@
+[source,php]
+----
 CModule::IncludeModule("iblock");
 CModule::IncludeModule('catalog');
 $IBLOCK_ID = 1;//инфоблок с товарами
@@ -32,3 +34,4 @@ $res = $el->Update($areFields['ID'], $arLoadProductArray);
    unset($areFields,$arLoadProductArray);
 }
 echo $i;
+----
