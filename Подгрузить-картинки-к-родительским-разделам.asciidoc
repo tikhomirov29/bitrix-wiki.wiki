@@ -1,0 +1,35 @@
+[source,php]
+----
+//Для доступа к возможностям ядра D7 в настройках инфоблока нужно задать значение «catalog» в «Символьный код API».
+use Bitrix\Main\Loader;
+
+Loader::includeModule('iblock');
+
+$IBLOCK_ID = 16;
+
+$arFilter = array('IBLOCK_ID' => $IBLOCK_ID, 'DEPTH_LEVEL' => 2);
+$rsSections = CIBlockSection::GetList(array('LEFT_MARGIN' => 'ASC'), $arFilter);
+$arrPics = [];
+while ($arSction = $rsSections->Fetch())
+{
+	if($arSction['PICTURE'] != false)
+	{
+		$arrPics[$arSction['IBLOCK_SECTION_ID']] = $arSction['PICTURE'];
+	}
+}
+
+$arFilter = array('IBLOCK_ID' => $IBLOCK_ID, 'DEPTH_LEVEL' => 1);
+$rsSections = CIBlockSection::GetList(array('LEFT_MARGIN' => 'ASC'), $arFilter);
+while ($arSction = $rsSections->Fetch())
+{
+	if($arSction['PICTURE'] == false && $arrPics[$arSction['ID']])
+	{
+		$bs = new CIBlockSection;
+		$arPicture = CFile::GetFileArray($arrPics[$arSction['ID']]);
+		$result = $bs->Update($arSction['ID'], [
+			'PICTURE' => CFile::MakeFileArray($arPicture['SRC']),
+		]);
+		echo $arSction['NAME'] . '<br>';
+	}
+}
+----
