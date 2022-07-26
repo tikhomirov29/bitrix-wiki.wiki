@@ -1,0 +1,12 @@
+[source,php]
+----
+$rsUsers = CUser::GetList(array('sort' => 'asc'), 'sort');
+while($arUser = $rsUsers->Fetch()){
+
+	\Bitrix\Main\UserGroupTable::delete(array(
+		"USER_ID" => $arUser['ID'], 
+		"GROUP_ID" => 8, 
+	));
+
+};
+----
